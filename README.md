@@ -1,11 +1,6 @@
 # winQZX
 "winQZX" Secret Archive Manager
 
-# QZX Archive Manager
-
-A beautiful archive management application
-built with Python.
-
 ## Preview
 
 ![QZX Screenshot](image.png)
@@ -14,5 +9,19 @@ built with Python.
 
 - Dark Mode
 - Light Mode
-- File Compression
-- Modern GUI
+- secret File Compression
+
+## Installation
+
+1. Install Python 3.10+
+2. Clone the repository
+3. Install dependencies:
+
+```bash
+   pip install customtkinter pyzipper
+```
+4. Run the application:
+
+```bash
+   python app.py
+```
