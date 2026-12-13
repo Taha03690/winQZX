@@ -18,10 +18,10 @@
 3. Install dependencies:
 
 ```bash
-   pip install customtkinter pyzipper
+pip install customtkinter pyzipper
 ```
 4. Run the application:
 
 ```bash
-   python app.py
+python app.py
 ```
