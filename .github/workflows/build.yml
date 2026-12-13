@@ -65,3 +65,36 @@ jobs:
         with:
           name: QZX-Linux-Standalone
           path: build/app.dist/
+
+
+  macos:
+    name: Build macOS
+    runs-on: macos-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install nuitka
+
+      - name: Build QZX
+        run: |
+          python -m nuitka \
+            --mode=app \
+            --enable-plugin=tk-inter \
+            --include-package-data=customtkinter \
+            --output-dir=build \
+            --output-filename=QZX \
+            app.py
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: QZX-macOS
+          path: build/QZX.app/
