@@ -1,0 +1,67 @@
+
+name: QZX Multi Platform Builder
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+
+  windows:
+    name: Build Windows EXE
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install libraries
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install nuitka
+
+      - name: Compile QZX
+        run: |
+          python -m nuitka --mode=onefile --windows-console-mode=disable --windows-icon-from-ico=icon.ico --include-package-data=customtkinter --output-dir=build --output-filename=QZX.exe app.py
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: QZX-Windows-Portable
+          path: build/QZX.exe
+
+  linux:
+    name: Build Linux
+    runs-on: ubuntu-24.04
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install system libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y patchelf ccache python3-tk
+
+      - name: Install Python libraries
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install nuitka
+
+      - name: Compile QZX
+        run: |
+          python -m nuitka --mode=standalone --enable-plugin=tk-inter --include-package-data=customtkinter --output-dir=build app.py
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: QZX-Linux-Standalone
+          path: build/app.dist/
